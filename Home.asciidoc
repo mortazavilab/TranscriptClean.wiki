@@ -42,7 +42,10 @@ python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
 Correcting all mismatches and indels in the transcripts is not an ideal approach, because some of them are likely to be variants. In particular, many mismatches in the sequence may be single nucleotide polymorphisms (SNPs), or more rarely, RNA editing events. To address this, you can run TranscriptClean in variant-aware mode by providing a VCF file. In this mode, mismatches and indels that exactly match a variant in the VCF file will retain their original sequence. The match must be exact- if a mismatch is in the same place as a known SNP but does not match the known alleles, it will be treated as a sequencing error. One downside of this is that we are not yet able to address special cases where there is an indel variant in the sequence disrupted by a sequencing error. This is something we hope to improve in the future. 
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --variants test_TranscriptClean/reference_files/GM12878_chr1.vcf.gz --outprefix /my/path/outprefix
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+                          --genome test_TranscriptClean/reference_files/chr1.fa \
+                          --variants test_TranscriptClean/reference_files/GM12878_chr1.vcf.gz \
+                          --outprefix /my/path/outprefix
 ```
 
 ## Noncanonical splice junction correction
@@ -71,11 +74,18 @@ STAR \
 Once you have a splice junction annotation in the appropriate format, run TranscriptClean with the following command to perform splice junction correction. 
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --spliceJns SJ.out.tab --outprefix /my/path/outprefix
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+                          --genome test_TranscriptClean/reference_files/chr1.fa \
+                          --spliceJns SJ.out.tab \
+                          --outprefix /my/path/outprefix
 ```
 
 For each noncanonical splice site, TranscriptClean will find the nearest annotated splice site in the file you provided. By default, if the nearest splice site is ≤ 5 bp away, the original splice site will be modified to match the annotated site. If you prefer to use a different distance threshold, you may change it using the --maxSJOffset option.
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --spliceJns SJ.out.tab --maxSJOffset 10 --outprefix /my/path/outprefix
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+                          --genome test_TranscriptClean/reference_files/chr1.fa \
+                          --spliceJns SJ.out.tab \
+                          --maxSJOffset 10 
+                          --outprefix /my/path/outprefix
 ```
