@@ -10,14 +10,14 @@ python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test
 ```
 By default, this command will correct indels and mismatches using the reference sequence. Deletions
 ≤ 5 basepairs in size will be corrected by filling in the reference bases that are missing, and insertions
-≤ 5 basepairs will be corrected by removing the extra bases. Mismatches are changed to the reference base. The 5 basepair threshold for correction was chosen based on the distribution of indel size in PacBio human cell line data. If you prefer to change this, you can specify your own threshold using the --maxLenIndel parameter. 
+≤ 5 basepairs will be corrected by removing the extra bases. Mismatches are changed to the reference base. The 5 basepair threshold for correction was chosen based on the distribution of indel size in PacBio human cell line data. If you prefer to change this, you can specify your own threshold using the --maxLenIndel option. 
 
 ```
 python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --maxLenIndel 10 --outprefix /my/path/outprefix
 
 ```
 
-Indel and mismatch correction can be disabled using the --correctIndels and --correctMismatches parameters, respectively.
+Indel and mismatch correction can be disabled using the --correctIndels and --correctMismatches options, respectively.
 
 No indel correction: 
 ```
@@ -67,7 +67,7 @@ Once you have a splice junction annotation in the appropriate format, run Transc
 python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --spliceJns SJ.out.tab --outprefix /my/path/outprefix
 ```
 
-For each noncanonical splice site, TranscriptClean will find the nearest splice site in your annotation. By default, if the nearest splice site is <= 5 bp away, the original splice site will be modified to match the annotated site. If you prefer to use a different distance threshold, you may change it using the parameter --maxSJOffset.
+For each noncanonical splice site, TranscriptClean will find the nearest splice site in your annotation. By default, if the nearest splice site is ≤ 5 bp away, the original splice site will be modified to match the annotated site. If you prefer to use a different distance threshold, you may change it using the --maxSJOffset option.
 
 ```
 python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --spliceJns SJ.out.tab --maxSJOffset 10 --outprefix /my/path/outprefix
