@@ -12,6 +12,11 @@ By default, this command will correct indels and mismatches using the reference 
 ≤ 5 basepairs in size will be corrected by filling in the reference bases that are missing, and insertions
 ≤ 5 basepairs will be corrected by removing the extra bases. Mismatches are changed to the reference base. The 5 basepair threshold for correction was chosen based on the distribution of indel size in PacBio human cell line data. If you prefer to change this, you can specify your own threshold using the --maxLenIndel parameter. 
 
+```
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --maxLenIndel 10 --outprefix /my/path/outprefix
+
+```
+
 ## Variant-aware correction
 
 ## Noncanonical splice junction correction
