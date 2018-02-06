@@ -17,6 +17,19 @@ python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test
 
 ```
 
+Indel and mismatch correction can be disabled using the --correctIndels and --correctMismatches parameters, respectively.
+
+No indel correction: 
+```
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --correctIndels false --outprefix /my/path/outprefix
+
+```
+
+No mismatch correction:
+```
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --correctMismatches false --outprefix /my/path/outprefix
+```
+
 ## Variant-aware correction
 
 ## Noncanonical splice junction correction
