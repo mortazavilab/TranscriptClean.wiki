@@ -5,8 +5,8 @@
 At its most basic, TranscriptClean can be run using an input SAM file of transcripts and the reference genome fasta file that was used to map them. Using the example files provided with TranscriptClean for GM12878 chromosome 1, the command is
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
+                          --genome chr1.fa \
                           --outprefix /my/path/outprefix
 
 ```
@@ -15,7 +15,7 @@ By default, this command will correct indels and mismatches using the reference 
 ≤ 5 basepairs will be corrected by removing the extra bases. Mismatches are changed to the reference base. The 5 basepair threshold for correction was chosen based on the distribution of indel size in PacBio human cell line data. If you prefer to change this, you can specify your own threshold using the --maxLenIndel option. 
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --genome test_TranscriptClean/reference_files/chr1.fa \
                           --maxLenIndel 10 \
                           --outprefix /my/path/outprefix
@@ -25,14 +25,14 @@ Indel and mismatch correction can be disabled using the --correctIndels and --co
 
 No indel correction: 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --genome test_TranscriptClean/reference_files/chr1.fa \
                           --correctIndels false --outprefix /my/path/outprefix
 ```
 
 No mismatch correction:
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --genome test_TranscriptClean/reference_files/chr1.fa \
                           --correctMismatches false \
                           --outprefix /my/path/outprefix
@@ -43,7 +43,7 @@ python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
 Correcting all mismatches and indels in the transcripts is not an ideal approach, because some of them are likely to be variants. In particular, many mismatches in the sequence may be single nucleotide polymorphisms (SNPs), or more rarely, RNA editing events. To address this, you can run TranscriptClean in variant-aware mode by providing a VCF file. In this mode, mismatches and indels that exactly match a variant in the VCF file will retain their original sequence. The match must be exact- if a mismatch is in the same place as a known SNP but does not match the known alleles, it will be treated as a sequencing error. One downside of this is that we are not yet able to address special cases where there is an indel variant in the sequence disrupted by a sequencing error. This is something we hope to improve in the future. 
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --genome test_TranscriptClean/reference_files/chr1.fa \
                           --variants test_TranscriptClean/reference_files/GM12878_chr1.vcf.gz \
                           --outprefix /my/path/outprefix
@@ -75,7 +75,7 @@ STAR \
 Once you have a splice junction annotation in the appropriate format, run TranscriptClean with the following command to perform splice junction correction. 
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --genome test_TranscriptClean/reference_files/chr1.fa \
                           --spliceJns SJ.out.tab \
                           --outprefix /my/path/outprefix
@@ -84,7 +84,7 @@ python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
 For each noncanonical splice site, TranscriptClean will find the nearest annotated splice site in the file you provided. By default, if the nearest splice site is ≤ 5 bp away, the original splice site will be modified to match the annotated site. If you prefer to use a different distance threshold, you may change it using the --maxSJOffset option.
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam \
+python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --genome test_TranscriptClean/reference_files/chr1.fa \
                           --spliceJns SJ.out.tab \
                           --maxSJOffset 10 
