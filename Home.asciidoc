@@ -5,7 +5,7 @@
 At its most basic, TranscriptClean can be run using an input SAM file of transcripts and the reference genome fasta file that was used to map them. Using the example files provided with TranscriptClean for GM12878 chromosome 1, the command is
 
 ```
-python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome \test_TranscriptClean/reference_files/chr1.fa --outprefix /my/path/outprefix
+python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome <br/> test_TranscriptClean/reference_files/chr1.fa --outprefix /my/path/outprefix
 
 ```
 
