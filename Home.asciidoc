@@ -1,0 +1,7 @@
+# TranscriptClean Example Use Cases
+
+## Basic correction
+
+## Variant-aware correction
+
+## Noncanonical splice junction correction
