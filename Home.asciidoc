@@ -16,7 +16,7 @@ By default, this command will correct indels and mismatches using the reference 
 
 ```
 python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
+                          --genome chr1.fa \
                           --maxLenIndel 10 \
                           --outprefix /my/path/outprefix
 ```
@@ -26,14 +26,14 @@ Indel and mismatch correction can be disabled using the --correctIndels and --co
 No indel correction: 
 ```
 python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
+                          --genome chr1.fa \
                           --correctIndels false --outprefix /my/path/outprefix
 ```
 
 No mismatch correction:
 ```
 python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
+                          --genome chr1.fa \
                           --correctMismatches false \
                           --outprefix /my/path/outprefix
 ```
@@ -44,8 +44,8 @@ Correcting all mismatches and indels in the transcripts is not an ideal approach
 
 ```
 python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
-                          --variants test_TranscriptClean/reference_files/GM12878_chr1.vcf.gz \
+                          --genome chr1.fa \
+                          --variants example_files/GM12878_chr1.vcf.gz \
                           --outprefix /my/path/outprefix
 ```
 
@@ -76,8 +76,8 @@ Once you have a splice junction annotation in the appropriate format, run Transc
 
 ```
 python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
-                          --spliceJns SJ.out.tab \
+                          --genome chr1.fa \
+                          --spliceJns example_files/GM12878_SJs_chr1.tab \
                           --outprefix /my/path/outprefix
 ```
 
@@ -85,8 +85,8 @@ For each noncanonical splice site, TranscriptClean will find the nearest annotat
 
 ```
 python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
-                          --genome test_TranscriptClean/reference_files/chr1.fa \
-                          --spliceJns SJ.out.tab \
+                          --genome chr1.fa \
+                          --spliceJns example_files/GM12878_SJs_chr1.tab \
                           --maxSJOffset 10 
                           --outprefix /my/path/outprefix
 ```
