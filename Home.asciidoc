@@ -38,5 +38,6 @@ Correcting all mismatches and indels in the transcripts is not an ideal approach
 python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --variants test_TranscriptClean/reference_files/GM12878_chr1.vcf.gz --outprefix /my/path/outprefix
 ```
 
-
 ## Noncanonical splice junction correction
+
+To enable correction of noncanonical splice junctions, you must supply an annotation file of high-confidence splice sites. At this time, the required format matches the splice junction file that the STAR read aligner (https://github.com/alexdobin/STAR) outputs when mapping short RNA-seq reads to the genome. If short reads in fastq format are available for the sample that you are working with, the most straightforward way to get a splice junction file is to run STAR. We use the following command with parameters recommended by the ENCODE consortium:
