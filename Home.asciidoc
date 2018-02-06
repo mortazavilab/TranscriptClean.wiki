@@ -67,7 +67,7 @@ Once you have a splice junction annotation in the appropriate format, run Transc
 python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --spliceJns SJ.out.tab --outprefix /my/path/outprefix
 ```
 
-For each noncanonical splice site, TranscriptClean will find the nearest splice site in your annotation. By default, if the nearest splice site is ≤ 5 bp away, the original splice site will be modified to match the annotated site. If you prefer to use a different distance threshold, you may change it using the --maxSJOffset option.
+For each noncanonical splice site, TranscriptClean will find the nearest annotated splice site in the file you provided. By default, if the nearest splice site is ≤ 5 bp away, the original splice site will be modified to match the annotated site. If you prefer to use a different distance threshold, you may change it using the --maxSJOffset option.
 
 ```
 python TranscriptClean.py --sam test_TranscriptClean/PB14_chr1.sam --genome test_TranscriptClean/reference_files/chr1.fa --spliceJns SJ.out.tab --maxSJOffset 10 --outprefix /my/path/outprefix
