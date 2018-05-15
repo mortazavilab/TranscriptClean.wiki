@@ -1,2 +1,2 @@
-The human GRCh38 XY reference genome assembly and the comprehensive human v.24 GENCODE annotation used to run the provided examples can be downloaded from the ENCODE consortium portal here:
+* The human GRCh38 XY reference genome assembly and the comprehensive human v.24 GENCODE annotation used to run the provided examples can be downloaded from the ENCODE consortium portal here:
 https://www.encodeproject.org/data-standards/reference-sequences/
