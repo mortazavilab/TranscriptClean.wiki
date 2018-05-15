@@ -1,5 +1,3 @@
-# TranscriptClean Example Use Cases
-
 ## Basic correction
 
 At its most basic, TranscriptClean can be run using an input SAM file of transcripts and the reference genome fasta file that was used to map them. Using the example files provided with TranscriptClean for GM12878 chromosome 1, the command is
