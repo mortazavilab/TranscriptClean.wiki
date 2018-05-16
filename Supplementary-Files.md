@@ -6,5 +6,8 @@ http://stanford.edu/~htilgner/2014_PNAS_paper/utahTrio.index.html
 
 * Truth-set small variants for NA12878 from Illumina Platinum Genomes are available in the VCF format at:     https://illumina.github.io/PlatinumGenomes/?prefix=2017-1.0/hg38/small_variants/NA12878/ 
 
-* Sample report from a TranscriptClean run on Tilgner et al. 2014 data that used a short read derived GM12878-specific splice junction annotation and truth-set small variants for NA12878 from Illumina Platinum Genomes for variant-aware correction:  
+* Report from TranscriptClean run on Tilgner et al. 2014 data that used a short read derived GM12878-specific splice junction annotation and truth-set small variants for NA12878 from Illumina Platinum Genomes for variant-aware correction:  
 [GM12878_tilgner_v1.1.1_NA12878-snps_report.pdf](https://github.com/dewyman/TranscriptClean/files/2006284/GM12878_tilgner_v1.1.1_NA12878-snps_report.pdf)
+
+* Report from TranscriptClean run on Tilgner et al. 2014 data that used splice junctions derived from the GENCODE v24 annotation and no variant file:
+[GM12878_tilgner_v1.1.1_gencodeSJs_noVars_report.pdf](https://github.com/dewyman/TranscriptClean/files/2011005/GM12878_tilgner_v1.1.1_gencodeSJs_noVars_report_5-15-18.pdf)
