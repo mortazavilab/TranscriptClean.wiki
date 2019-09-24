@@ -1,3 +1,9 @@
+User note: If using the chromosome 1 reference genome fasta file provided in the example_files directory, please run the following command to unzip it first:
+```
+gunzip chr1.fa.gz
+```
+Due to GitHub's limit on the size of individual files, we were unable to provide an unzipped copy from the start. 
+
 ## Basic correction
 
 At its most basic, TranscriptClean can be run using an input SAM file of transcripts and the reference genome fasta file that was used to map them. Using the example files provided with TranscriptClean for GM12878 chromosome 1, the command is
@@ -88,4 +94,3 @@ python TranscriptClean.py --sam example_files/GM12878_chr1.sam \
                           --maxSJOffset 10 
                           --outprefix /my/path/outprefix
 ```
-
